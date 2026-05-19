@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Yume Nanako</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background: linear-gradient(135deg,#ff9ecf,#ff6fa5,#ffc1dc);
+      animation:bgMove 8s infinite alternate;
+    }
+
+    @keyframes bgMove{
+      0%{
+        background-position:left;
+      }
+      100%{
+        background-position:right;
+      }
+    }
+
+    .container{
+      text-align:center;
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.15);
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      color:white;
+      animation:fadeIn 2s ease;
+    }
+
+    h1{
+      font-size:3rem;
+      margin-bottom:20px;
+      text-shadow:0 0 15px rgba(255,255,255,0.7);
+    }
+
+    p{
+      font-size:1.3rem;
+      margin-top:10px;
+    }
+
+    .heart{
+      font-size:60px;
+      animation:beat 1s infinite;
+      margin-top:20px;
+    }
+
+    @keyframes beat{
+      0%,100%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.2);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .floating{
+      position:absolute;
+      color:white;
+      font-size:25px;
+      animation:float 10s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      to{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🎉 Selamat Ulang Tahun 🎂</h1>
+    <h1>Yume Nanako Sayangku 💖</h1>
+
+    <p>
+      Semoga harimu dipenuhi kebahagiaan, senyuman,
+      dan hal-hal indah yang membuatmu bahagia ✨
+    </p>
+
+    <div class="heart">💗</div>
+  </div>
+
+  <!-- Efek hati mengambang -->
+  <script>
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.classList.add("floating");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },10000);
+    }
+
+    setInterval(createHeart,300);
+  </script>
+
+</body>
+</html>
